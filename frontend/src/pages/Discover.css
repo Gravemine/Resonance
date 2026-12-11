@@ -1,0 +1,542 @@
+
+.discover-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  background: #0c0b10;
+  color: #f5f2fa;
+}
+
+/* Sidebar */
+
+.discover-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 22px 24px;
+  background: #100e15;
+  border-right: 1px solid #28232f;
+}
+
+.discover-logo {
+  color: #f5f2fa;
+  text-decoration: none;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  margin-bottom: 58px;
+}
+
+.discover-logo span {
+  color: #a78bfa;
+}
+
+.sidebar-label {
+  color: #777080;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+
+.discover-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  border-radius: 8px;
+  color: #a9a2b3;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-item:hover {
+  background: #1b1723;
+  color: #f5f2fa;
+}
+
+.nav-item.active {
+  background: #241d31;
+  color: #c8b5ff;
+}
+
+.nav-icon {
+  width: 19px;
+  text-align: center;
+  font-size: 19px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #28232f;
+  margin: 30px 0;
+}
+
+.sidebar-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sidebar-genres span {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #1b1723;
+  color: #bcb3ca;
+  font-size: 11px;
+}
+
+.sidebar-empty {
+  color: #777080;
+  font-size: 12px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #28232f;
+  padding-top: 20px;
+}
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #302541;
+  color: #c8b5ff;
+  font-weight: 700;
+}
+
+.sidebar-profile strong,
+.sidebar-profile span {
+  display: block;
+}
+
+.sidebar-profile strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sidebar-profile span {
+  margin-top: 4px;
+  color: #777080;
+  font-size: 11px;
+}
+
+/* Main content */
+
+.discover-main {
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.discover-topbar {
+  height: 68px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #28232f;
+}
+
+.discover-topbar > span,
+.topbar-status {
+  color: #91899d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: 0;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+
+.discover-content {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 64px 6% 80px;
+  flex: 1;
+}
+
+.discover-intro {
+  margin-bottom: 42px;
+}
+
+.discover-intro .eyebrow {
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.discover-intro h1 {
+  margin: 19px 0;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  font-weight: 700;
+}
+
+.discover-intro h1 span {
+  color: #a78bfa;
+}
+
+.discover-intro p {
+  max-width: 520px;
+  color: #a9a2b3;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.discover-divider {
+  height: 1px;
+  background: #28232f;
+  margin-bottom: 42px;
+}
+
+/* Mood discovery */
+
+.discover-content .mood-input-section {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.discover-content .mood-input-heading {
+  margin-bottom: 22px;
+}
+
+.discover-content .mood-input-heading .eyebrow {
+  color: #a78bfa;
+}
+
+.discover-content .mood-input-heading h2 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+}
+
+.discover-content .mood-input-heading p {
+  color: #91899d;
+  line-height: 1.7;
+}
+
+.discover-content .mood-input-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discover-content .mood-input-section textarea {
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  padding: 20px;
+  border: 1px solid #342b43;
+  border-radius: 10px;
+  background: #15121b;
+  color: #f5f2fa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.discover-content .mood-input-section textarea::placeholder {
+  color: #716a7b;
+}
+
+.discover-content .mood-input-section textarea:focus {
+  outline: none;
+  border-color: #8d70c5;
+}
+
+.discover-content .mood-input-section form button {
+  align-self: flex-start;
+  padding: 13px 22px;
+  border: 1px solid #a78bfa;
+  border-radius: 7px;
+  background: #a78bfa;
+  color: #17121e;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.discover-content .mood-input-section form button:hover:not(:disabled) {
+  background: #bda8ff;
+  transform: translateY(-1px);
+}
+
+.discover-content .mood-input-section form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Results */
+
+.discover-content .mood-results {
+  margin-top: 48px;
+}
+
+.discover-content .mood-panel {
+  background: #15121b;
+  border: 1px solid #30283b;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.discover-content .mood-panel h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.discover-content .mood-gauge-track {
+  display: flex;
+  gap: 5px;
+}
+
+.discover-content .mood-gauge-segment {
+  height: 6px;
+  flex: 1;
+  border-radius: 5px;
+  background: #342b43;
+}
+
+.discover-content .mood-gauge-segment.active {
+  background: #a78bfa;
+}
+
+.discover-content .mood-tag {
+  display: inline-block;
+  margin: 4px 5px 4px 0;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #282033;
+  color: #c8b5ff;
+  font-size: 11px;
+}
+
+.discover-content .direction-summary,
+.discover-content .direction-reasoning p {
+  color: #b7afc1;
+  line-height: 1.7;
+}
+
+.discover-content .spotify-track {
+  background: #15121b;
+  border: 1px solid #30283b;
+  border-radius: 9px;
+  padding: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.discover-content .spotify-track:hover {
+  border-color: #68528d;
+  transform: translateY(-2px);
+}
+
+.discover-content .spotify-track img {
+  border-radius: 5px;
+}
+
+/* Manual Spotify search */
+
+.manual-search-section {
+  margin-top: 76px;
+  padding-top: 35px;
+  border-top: 1px solid #28232f;
+}
+
+.manual-search-heading {
+  margin-bottom: 22px;
+}
+
+.manual-search-heading .eyebrow {
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.manual-search-heading h2 {
+  margin: 10px 0;
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+
+.manual-search-heading p {
+  color: #91899d;
+  font-size: 13px;
+}
+
+.discover-content .spotify-search {
+  padding: 22px;
+  border: 1px solid #30283b;
+  border-radius: 10px;
+  background: #15121b;
+}
+
+.discover-content .spotify-search h2 {
+  display: none;
+}
+
+.discover-content .spotify-search form {
+  display: flex;
+  gap: 10px;
+}
+
+.discover-content .spotify-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #342b43;
+  border-radius: 6px;
+  background: #0f0d14;
+  color: #f5f2fa;
+}
+
+.discover-content .spotify-search button {
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 6px;
+  background: #302541;
+  color: #d3c4f5;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.discover-content .spotify-search button:hover:not(:disabled) {
+  background: #423253;
+}
+
+.discover-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 6%;
+  border-top: 1px solid #28232f;
+  color: #777080;
+  font-size: 11px;
+}
+
+.discover-footer span:first-child {
+  color: #bba8e9;
+  font-weight: 700;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .discover-page {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .discover-sidebar {
+    padding: 26px 15px;
+  }
+
+  .discover-content {
+    padding: 48px 5%;
+  }
+}
+
+@media (max-width: 650px) {
+  .discover-page {
+    display: block;
+  }
+
+  .discover-sidebar {
+    position: relative;
+    height: auto;
+    padding: 17px 20px;
+    border-right: none;
+    border-bottom: 1px solid #28232f;
+  }
+
+  .discover-logo {
+    margin-bottom: 17px;
+    font-size: 24px;
+  }
+
+  .sidebar-label,
+  .sidebar-divider,
+  .sidebar-section,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .discover-nav {
+    flex-direction: row;
+    gap: 5px;
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .nav-icon {
+    display: none;
+  }
+
+  .discover-topbar {
+    height: 52px;
+    padding: 0 20px;
+  }
+
+  .discover-content {
+    padding: 42px 20px 60px;
+  }
+
+  .discover-intro h1 {
+    font-size: 43px;
+    letter-spacing: -1.8px;
+  }
+
+  .discover-content .mood-panel {
+    padding: 18px;
+  }
+
+  .discover-content .spotify-search form {
+    flex-direction: column;
+  }
+
+  .discover-content .spotify-search button {
+    width: 100%;
+  }
+
+  .discover-footer {
+    padding: 20px;
+    flex-direction: column;
+  }
+}

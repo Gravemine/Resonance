@@ -1,0 +1,860 @@
+
+/* ========================================
+   APPLICATION LAYOUT
+======================================== */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(116, 75, 180, 0.13),
+      transparent 55%
+    ),
+    #0c0b10;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navbar {
+  height: 82px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+.onboarding-label {
+  color: #777181;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* ========================================
+   ONBOARDING CONTAINER
+======================================== */
+
+.onboarding {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 65px 24px 70px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #9992a5;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  margin-top: 15px;
+  overflow: hidden;
+  background: #292431;
+  border-radius: 10px;
+}
+
+.progress-fill {
+  width: 33.33%;
+  height: 100%;
+  background: #a78bfa;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.step-two {
+  width: 66.66%;
+}
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+.onboarding-heading {
+  margin-top: 65px;
+}
+
+.eyebrow {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.onboarding-heading h1 {
+  margin: 20px 0;
+  color: #f5f2fa;
+  font-size: clamp(40px, 6vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+}
+
+.onboarding-heading h1 span {
+  color: #a78bfa;
+}
+
+.onboarding-heading p {
+  max-width: 520px;
+  color: #aaa5b5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.genre-section,
+.songs-section {
+  margin-top: 55px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #f5f2fa;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section-heading > span {
+  color: #a78bfa;
+  font-size: 13px;
+}
+
+/* ========================================
+   GENRE SELECTION
+======================================== */
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.genre-card {
+  min-height: 62px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #17141e;
+  border: 1px solid #302a3a;
+  border-radius: 11px;
+  color: #c6c0d0;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.genre-card:hover {
+  background: #201a2c;
+  border-color: #8b5cf6;
+}
+
+.genre-card.selected {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+.genre-check {
+  flex-shrink: 0;
+  color: #777181;
+  font-size: 19px;
+}
+
+.genre-card.selected .genre-check {
+  color: #a78bfa;
+}
+
+/* ========================================
+   FAVOURITE SONGS
+======================================== */
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.song-card {
+  padding: 22px;
+  background: #17141e;
+  border: 1px solid #302a3a;
+  border-radius: 14px;
+}
+
+.song-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.song-number {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.remove-song {
+  padding: 5px;
+  background: transparent;
+  border: none;
+  color: #9992a5;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.remove-song:hover {
+  color: #fca5a5;
+}
+
+.song-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.song-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #c6c0d0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.song-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  background: #0c0b10;
+  border: 1px solid #393244;
+  border-radius: 9px;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.song-fields input:focus {
+  border-color: #a78bfa;
+}
+
+.song-fields input::placeholder {
+  color: #777181;
+}
+
+.add-song-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: transparent;
+  border: 1px dashed #50445f;
+  border-radius: 10px;
+  color: #bda7f5;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-song-button:hover {
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.empty-songs {
+  padding: 35px 20px;
+  background: #17141e;
+  border: 1px dashed #50445f;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-songs p {
+  color: #f5f2fa;
+  font-size: 14px;
+}
+
+.empty-songs span {
+  color: #9992a5;
+  font-size: 12px;
+}
+
+/* ========================================
+   BUTTONS AND FOOTER
+======================================== */
+
+.onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #302a3a;
+}
+
+.song-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.skip-button,
+.back-button {
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  color: #9992a5;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.skip-button:hover,
+.back-button:hover {
+  color: #ffffff;
+}
+
+.continue-button {
+  padding: 14px 25px;
+  background: #8b5cf6;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.continue-button:hover:not(:disabled) {
+  background: #9d78fa;
+  transform: translateY(-2px);
+}
+
+.continue-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.continue-button span {
+  margin-left: 10px;
+}
+
+/* ========================================
+   MESSAGES AND FOOTNOTES
+======================================== */
+
+.onboarding-message {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+  color: #d7c7ff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.onboarding-note {
+  margin-top: 30px;
+  color: #777181;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .onboarding {
+    padding: 45px 20px;
+  }
+
+  .onboarding-heading {
+    margin-top: 50px;
+  }
+
+  .genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .genre-card {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .song-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .song-actions {
+    gap: 12px;
+  }
+
+  .song-actions .continue-button {
+    padding: 12px 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .genre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-footer {
+    flex-wrap: wrap;
+  }
+
+  .song-actions {
+    justify-content: flex-end;
+    flex: 1;
+  }
+}
+
+
+/* ========================================
+   MOOD INPUT AND RECOMMENDATIONS
+======================================== */
+
+.mood-input-section {
+  margin: 35px 0;
+  padding: 28px;
+  background: #17141e;
+  border: 1px solid #342b43;
+  border-radius: 16px;
+}
+
+.mood-input-section h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.mood-input-section > p {
+  margin-bottom: 20px;
+  color: #aaa2b5;
+  line-height: 1.6;
+}
+
+.mood-input-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mood-input-section textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 16px;
+  resize: vertical;
+  background: #100e15;
+  border: 1px solid #40364f;
+  border-radius: 10px;
+  color: #ffffff;
+  outline: none;
+}
+
+.mood-input-section textarea:focus {
+  border-color: #8b5cf6;
+}
+
+.mood-input-section textarea::placeholder {
+  color: #777181;
+}
+
+.mood-input-section button {
+  padding: 14px 20px;
+  background: #8b5cf6;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mood-input-section button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mood-input-section button:hover:not(:disabled) {
+  background: #9d78fa;
+}
+
+.mood-results {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #342b43;
+}
+
+.mood-results h2 {
+  margin-top: 20px;
+}
+
+.mood-results h3,
+.mood-results p {
+  color: #c3bacf;
+  line-height: 1.6;
+}
+
+.error-message {
+  color: #ff8585;
+  margin-top: 15px;
+}
+
+/* ========================================
+   RESONANCE MOOD DASHBOARD
+======================================== */
+
+.mood-input-heading {
+  margin-bottom: 22px;
+}
+
+.mood-input-heading h2 {
+  margin-top: 12px;
+}
+
+.mood-input-heading p {
+  color: #aaa2b5;
+  line-height: 1.6;
+}
+
+.mood-results {
+  margin-top: 38px;
+  padding-top: 32px;
+  border-top: 1px solid #342b43;
+}
+
+.results-heading,
+.recommendations-heading {
+  margin-bottom: 25px;
+}
+
+.results-heading h2,
+.recommendations-heading h2 {
+  margin: 12px 0;
+  color: #f5f2fa;
+  font-size: 26px;
+  letter-spacing: -0.7px;
+}
+
+.results-heading > p,
+.recommendations-heading > p {
+  color: #aaa2b5;
+  line-height: 1.7;
+}
+
+.mood-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 42px;
+}
+
+.mood-panel {
+  min-width: 0;
+  padding: 23px;
+  background: #100e15;
+  border: 1px solid #342b43;
+  border-radius: 14px;
+}
+
+.mood-panel h3 {
+  margin: 0 0 25px;
+  color: #f5f2fa;
+  font-size: 16px;
+}
+
+.mood-gauge {
+  margin-bottom: 27px;
+}
+
+.mood-gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mood-gauge-header span {
+  color: #aaa2b5;
+  font-size: 13px;
+}
+
+.mood-gauge-header strong {
+  color: #c4a8ff;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.mood-gauge-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  height: 9px;
+}
+
+.mood-gauge-segment {
+  background: #30283b;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.mood-gauge-segment.active {
+  background: #a78bfa;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.3);
+}
+
+.mood-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+}
+
+.mood-gauge-labels span {
+  color: #777181;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.mood-detail {
+  margin-top: 25px;
+}
+
+.mood-detail h4,
+.direction-reasoning h4 {
+  margin: 0 0 12px;
+  color: #aaa2b5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mood-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mood-tag {
+  padding: 7px 11px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 20px;
+  color: #d7c7ff;
+  font-size: 11px;
+}
+
+.direction-summary {
+  margin: 0;
+  color: #e2d9ef;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.direction-reasoning {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #30283b;
+}
+
+.direction-reasoning p {
+  margin: 0;
+  color: #aaa2b5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   RECOMMENDED TRACKS
+======================================== */
+
+.recommendations-heading {
+  margin-top: 42px;
+}
+
+.spotify-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spotify-track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 13px;
+  background: #100e15;
+  border: 1px solid #30283b;
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.spotify-track:hover {
+  background: #17131f;
+  border-color: #7255a5;
+}
+
+.spotify-track img,
+.track-image-placeholder {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.track-image-placeholder {
+  display: grid;
+  place-items: center;
+  background: #292137;
+  color: #c4a8ff;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-info h3 {
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #f5f2fa;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-info p {
+  overflow: hidden;
+  margin: 0 0 4px;
+  color: #c4b8d2;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-info > span {
+  display: block;
+  color: #777181;
+  font-size: 11px;
+}
+
+.track-info .track-match {
+  margin-top: 7px;
+  color: #bda7f5;
+  font-size: 10px;
+}
+
+.spotify-track a {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid #504064;
+  border-radius: 8px;
+  color: #d7c7ff;
+  font-size: 11px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.spotify-track a:hover {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.no-tracks {
+  color: #aaa2b5;
+}
+
+/* ========================================
+   MOBILE MOOD DASHBOARD
+======================================== */
+
+@media (max-width: 650px) {
+  .mood-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-panel {
+    padding: 19px;
+  }
+
+  .spotify-track {
+    gap: 11px;
+  }
+
+  .spotify-track img,
+  .track-image-placeholder {
+    width: 55px;
+    height: 55px;
+  }
+
+  .spotify-track a {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .track-info h3 {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .spotify-track {
+    flex-wrap: wrap;
+  }
+
+  .spotify-track a {
+    margin-left: 66px;
+  }
+}
