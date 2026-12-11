@@ -183,4 +183,14 @@ http://localhost:5173
 
 ## License
 
-No license has been assigned yet.
+Resonance is licensed under the MIT License.
+
+You are free to use, modify and distribute this software under the terms of the license.
+
+## Feedback and Contributions
+
+Resonance is an independent project currently under active development.
+
+I’m sharing it to gather feedback, hear new ideas and improve the experience. Whether you have suggestions for features, improvements to the recommendation system, UI feedback or technical ideas, I’d love to hear them.
+
+Feel free to open an issue or start a discussion. All constructive feedback is welcome!
