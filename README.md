@@ -10,12 +10,9 @@ Instead of relying only on listening history or broad genre recommendations, Res
 
 - Natural-language mood and music descriptions.
 - AI-powered mood analysis and musical direction.
-- Personal taste profiles based on selected genres and favourite songs.
 - Music discovery using MusicBrainz metadata.
 - Recording-level tag matching and compatibility scoring.
 - Spotify track matching and links.
-- Persistent user preferences stored in PostgreSQL.
-- Dark, responsive web interface.
 
 ## Technology
 
